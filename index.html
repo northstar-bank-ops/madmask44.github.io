@@ -1,1 +1,143 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northstar Demo Bank</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#17243a;font-family:Arial,sans-serif}
+header{background:#102b50;color:white;padding:22px}
+header h2{margin:0}
+.demo{background:#fff0c9;color:#674900;text-align:center;padding:10px;font-size:13px;font-weight:bold}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:white;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #0000000b}
+.balance{background:#173d68;color:white}
+.balance h1{font-size:32px;margin:12px 0}
+small{opacity:.8}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button{background:#1765a8;color:white;border:0;border-radius:9px;padding:13px;font-size:15px;cursor:pointer}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd3df;border-radius:8px;font-size:15px}
+h3{margin-top:0}
+.transaction{padding:13px 0;border-bottom:1px solid #eee}
+footer{text-align:center;padding:25px;color:#68758a;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h2>Northstar Demo Bank</h2>
+<small>Personal banking interface • Learning project</small>
+</header>
+
+<div class="demo">EDUCATIONAL DEMO — SIMULATED MONEY ONLY</div>
+
+<main>
+<section class="card balance">
+<small>DEMO ACCOUNT BALANCE</small>
+<h1 id="balance">$25,000.00</h1>
+<small>Demo account • XXXX 2048</small>
+</section>
+
+<section class="card">
+<h3>Quick actions</h3>
+<div class="actions">
+<button onclick="show('deposit')">Deposit</button>
+<button onclick="show('withdraw')">Withdraw</button>
+<button onclick="show('transfer')">Transfer</button>
+<button onclick="show('history')">Transactions</button>
+</div>
+</section>
+
+<section class="card" id="panel">
+<h3>Welcome to your dashboard</h3>
+<p>Choose an action above to explore the demo banking features.</p>
+</section>
+
+<section class="card">
+<h3>Recent transactions</h3>
+<div id="transactions">
+<p>No transactions yet.</p>
+</div>
+</section>
+
+<section class="card">
+<h3>Customer support</h3>
+<p>This is a demonstration support center.</p>
+<button onclick="alert('Demo support: No real support service is connected.')">Contact demo support</button>
+</section>
+
+<section class="card">
+<h3>Account settings</h3>
+<p>Account type: Educational demo</p>
+<p>Status: Simulation active</p>
+<button onclick="alert('This is a fictional demo account.')">Account information</button>
+</section>
+</main>
+
+<footer>
+Northstar Demo Bank<br>
+For educational use only. No real banking services.
+</footer>
+
+<script>
+let balance=25000;
+let transactions=[];
+
+function update(){
+document.getElementById('balance').textContent=
+'$'+balance.toLocaleString('en-US',{minimumFractionDigits:2});
+document.getElementById('transactions').innerHTML=
+transactions.length?transactions.map(t=>
+'<div class="transaction"><b>'+t.name+'</b><br><small>'+t.date+'</small><br>'+t.amount+'</div>'
+).join(''):'<p>No transactions yet.</p>';
+}
+
+function show(type){
+let panel=document.getElementById('panel');
+if(type==='history'){
+panel.innerHTML='<h3>Transaction history</h3><p>All entries are simulated.</p>';
+return;
+}
+let title=type.charAt(0).toUpperCase()+type.slice(1);
+panel.innerHTML=`
+<h3>Demo ${title}</h3>
+<p>Enter an amount in US dollars.</p>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount in USD">
+${type==='transfer'?'<input id="recipient" placeholder="Demo recipient name">':''}
+<button onclick="process('${type}')">Confirm simulation</button>
+<p id="message"></p>`;
+}
+
+function process(type){
+let amount=Number(document.getElementById('amount').value);
+let message=document.getElementById('message');
+if(!Number.isFinite(amount)||amount<=0){
+message.textContent='Enter a valid amount.';
+return;
+}
+if(type==='withdraw'||type==='transfer'){
+if(amount>balance){
+message.textContent='Insufficient demo balance.';
+return;
+}
+}
+if(type==='transfer'&&!document.getElementById('recipient').value.trim()){
+message.textContent='Enter a demo recipient name.';
+return;
+}
+if(type==='deposit')balance+=amount;
+else balance-=amount;
+
+transactions.unshift({
+name:type==='transfer'?'Demo transfer':type.charAt(0).toUpperCase()+type.slice(1),
+date:new Date().toLocaleString(),
+amount:(type==='deposit'?'+':'-')+'$'+amount.toFixed(2)
+});
+update();
+message.textContent='Demo transaction completed successfully.';
+}
+update();
+</script>
+</body>
+</html>
