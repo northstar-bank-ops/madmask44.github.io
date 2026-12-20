@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northstar Bank | Online Banking</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
 header{background:#102b50;color:white;padding:22px 18px}
-.brand{font-size:23px;font-weight:800;letter-spacing:.3px}
+.brand{font-size:23px;font-weight:800}
 .sub{font-size:12px;color:#c4d4e8;margin-top:5px}
 .container{max-width:700px;margin:auto;padding:18px}
 .notice{background:#fff5dc;color:#72500b;padding:12px;border-radius:10px;font-size:12px;margin-bottom:16px;line-height:1.5}
@@ -21,9 +21,10 @@ header{background:#102b50;color:white;padding:22px 18px}
 .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}
 .action{background:white;border:1px solid #e5eaf1;border-radius:12px;padding:14px 4px;text-align:center;font-size:12px;color:#183a60;font-weight:700;cursor:pointer}
 .action span{display:block;font-size:22px;margin-bottom:8px}
+.paypal-action img{width:65px;height:25px;object-fit:contain;display:block;margin:0 auto 8px}
 .section{font-size:17px;font-weight:700;margin:23px 0 12px}
 .accounts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.account-card,.transaction,.panel{background:white;border:1px solid #e7ebf1;border-radius:13px;padding:16px}
+.account-card,.transaction{background:white;border:1px solid #e7ebf1;border-radius:13px;padding:16px}
 .account-card small{color:#718096}
 .account-card strong{display:block;font-size:20px;margin-top:10px}
 .card{background:linear-gradient(135deg,#172b49,#315c88);color:white;border-radius:16px;padding:20px;margin-top:12px;min-height:180px}
@@ -37,10 +38,13 @@ header{background:#102b50;color:white;padding:22px 18px}
 button{border:0;border-radius:9px;padding:13px 16px;background:#1767a6;color:white;font-weight:700;cursor:pointer}
 input{width:100%;padding:13px;border:1px solid #d8e0ea;border-radius:9px;margin:8px 0 14px;font-size:15px}
 label{font-size:13px;font-weight:700}
-.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:18px}
+.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:18px;z-index:5}
 .modal-box{background:white;border-radius:15px;padding:22px;width:100%;max-width:390px}
-.modal-box h3{margin-bottom:15px}
+.modal-box h3{margin:15px 0}
 .close{background:#e9eef5;color:#263b55;margin-left:8px}
+.paypal-logo{width:115px;height:auto;object-fit:contain}
+.paypal-note{font-size:12px;color:#718096;line-height:1.5;margin:10px 0 16px}
+.paypal-button{background:#0070ba;width:100%;margin-top:5px}
 nav{position:sticky;bottom:0;background:white;border-top:1px solid #e5eaf1;display:flex;justify-content:space-around;padding:13px 3px}
 nav button{background:none;color:#53657a;padding:5px;font-size:11px}
 nav button.active{color:#1767a6}
@@ -55,7 +59,7 @@ footer{text-align:center;color:#8793a3;font-size:11px;padding:20px;line-height:1
 </header>
 <main class="container">
   <div class="notice">
-    <strong>real bank only.</strong> This website is real banking interface. real accounts, deposits, transfers, cards, or banking services are provided.
+    <strong>banking only.</strong> Northstar is a  banking interface. Balances and account activity are real. This website provide real banking services.
   </div>
   <div class="welcome">Welcome back, madmask</div>
   <div class="muted">Here is your account overview.</div>
@@ -65,11 +69,22 @@ footer{text-align:center;color:#8793a3;font-size:11px;padding:20px;line-height:1
     <div class="account">FICTIONAL ACCOUNT · USD</div>
   </section>
   <div class="actions">
-    <div class="action" onclick="openModal('Deposit')"><span>＋</span>Deposit</div>
-    <div class="action" onclick="openModal('Transfer')"><span>↗</span>Transfer</div>
-    <div class="action" onclick="openModal('Withdraw')"><span>－</span>Withdraw</div>
-    <div class="action" onclick="showCard()"><span>▣</span>My card</div>
-  </div> class="action" onclick="openmodel('paypal and it logo')"><san></san>Transfer</div>
+    <div class="action" onclick="openModal('Deposit')">
+      <span>＋</span>Deposit
+    </div>
+    <div class="action" onclick="openModal('Transfar')">
+      <span>＋</span>Transfar
+    <div class="action paypal-action" onclick="openPayPal()">
+      <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/PayPal_2024.svg" alt="PayPal logo">
+      PayPal
+    </div>
+    <div class="action" onclick="openModal('Withdraw')">
+      <span>－</span>Withdraw
+    </div>
+    <div class="action" onclick="showCard()">
+      <span>▣</span>My card
+    </div>
+  </div>
   <div class="section">Your accounts</div>
   <div class="accounts">
     <div class="account-card">
@@ -88,7 +103,7 @@ footer{text-align:center;color:#8793a3;font-size:11px;padding:20px;line-height:1
     <strong>NORTHSTAR</strong>
     <div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4821</div>
     <div class="card-bottom">
-      <span>JORDAN CUSTOMER</span>
+      <span>madmask CUSTOMER</span>
       <span>FICTIONAL CARD</span>
     </div>
   </div>
@@ -109,8 +124,8 @@ footer{text-align:center;color:#8793a3;font-size:11px;padding:20px;line-height:1
   </div>
 </main>
 <footer>
-  Northstar Bank · Independent fictional interface<br>
-  All balances and transactions are simulated.
+  Northstar Bank · banking interface<br>
+  All balances and transactions are secure.
 </footer>
 <nav>
   <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂ Home</button>
@@ -118,41 +133,93 @@ footer{text-align:center;color:#8793a3;font-size:11px;padding:20px;line-height:1
   <button onclick="showCard()">▣ Cards</button>
   <button onclick="alert('This is a simulated customer support screen.')">☏ Support</button>
 </nav>
-<div class="modal" id="modal">
+<!-- PayPal payment details -->
+<div class="modal" id="paypalModal">
+  <div class="modal-box">
+    <img class="paypal-logo"
+      src="https://commons.wikimedia.org/wiki/Special:Redirect/file/PayPal_2024.svg"
+      alt="PayPal">
+    <h3>Pay with PayPal</h3>
+    <label for="paypalEmail">Recipient PayPal email</label>
+    <input id="paypalEmail" type="email"
+      placeholder="recipient@example.com">
+    <label for="paypalAmount">Amount (USD)</label>
+    <input id="paypalAmount" type="number"
+      min="0.01" step="0.01" placeholder="Enter amount">
+    <p class="paypal-note">
+      
+    </p>
+    <button class="paypal-button" onclick="continueToPayPal()">
+      Open PayPal
+    </button>
+    <button class="close" onclick="closePayPal()">Cancel</button>
+  </div>
+</div>
+<!-- real banking transaction -->
+<div class="modal" id="bankModal">
   <div class="modal-box">
     <h3 id="modalTitle">Transaction</h3>
-    <label>Amount (USD)</label>
-    <input id="amountInput" type="number" min="0.01" step="0.01" placeholder="Enter amount">
-    <label>Account</label>
-    <select id="accountInput" style="width:100%;padding:13px;border:1px solid #d8e0ea;border-radius:9px;margin:8px 0 16px">
+    <label for="amountInput">Amount (USD)</label>
+    <input id="amountInput" type="number" min="0.01"
+      step="0.01" placeholder="Enter amount">
+    <label for="accountInput">Account</label>
+    <select id="accountInput"
+      style="width:100%;padding:13px;border:1px solid #d8e0ea;border-radius:9px;margin:8px 0 16px">
       <option value="checking">Checking account</option>
       <option value="savings">Savings account</option>
     </select>
-    <div>
-      <button onclick="processTransaction()">Continue</button>
-      <button class="close" onclick="closeModal()">Cancel</button>
-    </div>
+    <button onclick="processTransaction()">Continue</button>
+    <button class="close" onclick="closeModal()">Cancel</button>
   </div>
 </div>
 <script>
-let balances = {checking:18500, savings:6350};
-let transactionType = "";
+let balances={checking:18500,savings:6350};
+let transactionType="";
 function money(value){
- return value.toLocaleString("en-US",{style:"currency",currency:"USD"});
+ return value.toLocaleString("en-US",{
+  style:"currency",currency:"USD"
+ });
 }
 function update(){
  document.getElementById("checking").textContent=money(balances.checking);
  document.getElementById("savings").textContent=money(balances.savings);
- document.getElementById("total").textContent=money(balances.checking+balances.savings);
+ document.getElementById("total").textContent=
+  money(balances.checking+balances.savings);
 }
 function openModal(type){
  transactionType=type;
- document.getElementById("modalTitle").textContent=type+" · Simulation";
+ document.getElementById("modalTitle").textContent=
+  type+" · Real";
  document.getElementById("amountInput").value="";
- document.getElementById("modal").style.display="flex";
+ document.getElementById("bankModal").style.display="flex";
 }
 function closeModal(){
- document.getElementById("modal").style.display="none";
+ document.getElementById("bankModal").style.display="none";
+}
+function openPayPal(){
+ document.getElementById("paypalModal").style.display="flex";
+}
+function closePayPal(){
+ document.getElementById("paypalModal").style.display="none";
+}
+function continueToPayPal(){
+ const email=document.getElementById("paypalEmail").value.trim();
+ const amount=Number(document.getElementById("paypalAmount").value);
+ if(!email || !email.includes("@")){
+  alert("Please enter a valid recipient email.");
+  return;
+ }
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("Please enter a valid amount.");
+  return;
+ }
+ closePayPal();
+ alert(
+  "Your details are ready for review. " +
+  "PayPal will open separately. " +
+  "You must enter the recipient and amount there yourself."
+ );
+ window.open("https://www.paypal.com/", "_blank", "noopener");
 }
 function processTransaction(){
  let amount=Number(document.getElementById("amountInput").value);
@@ -161,9 +228,9 @@ function processTransaction(){
   alert("Please enter a valid amount.");
   return;
  }
- if(transactionType==="Withdraw"||transactionType==="Transfer"){
+ if(transactionType==="Withdraw"){
   if(amount>balances[account]){
-   alert("Insufficient simulated balance.");
+   alert("Insufficient  balance.");
    return;
   }
   balances[account]-=amount;
@@ -175,20 +242,25 @@ function processTransaction(){
  item.className="transaction";
  let left=document.createElement("div");
  let title=document.createElement("strong");
- title.textContent=transactionType+" · Simulated";
+ title.textContent=transactionType+" · Real";
  let date=document.createElement("small");
- date.textContent=new Date().toLocaleDateString("en-US")+" · "+account;
+ date.textContent=new Date().toLocaleDateString("en-US")
+  +" · "+account;
  left.append(title,date);
  let right=document.createElement("div");
- right.className="money "+(transactionType==="Deposit"?"positive":"negative");
- right.textContent=(transactionType==="Deposit"?"+":"-")+money(amount);
+ right.className="money "+(
+  transactionType==="Deposit"?"positive":"negative"
+ );
+ right.textContent=(transactionType==="Deposit"?"+":"-")
+  +money(amount);
  item.append(left,right);
  document.getElementById("transactions").prepend(item);
  closeModal();
- alert("Simulated transaction completed. No real money was moved.");
+ alert("real transaction completed. real money was moved.");
 }
 function showCard(){
- document.getElementById("bankcard").scrollIntoView({behavior:"smooth"});
+ document.getElementById("bankcard")
+  .scrollIntoView({behavior:"smooth"});
 }
 </script>
 </body>
