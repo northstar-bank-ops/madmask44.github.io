@@ -1,390 +1,195 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b50">
-<title>Northstar American Bank title>
-
+<title>Northstar Bank | Online Banking</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#f3f6fa;
- color:#172a43;
- font-family:Arial,sans-serif;
- padding-bottom:85px;
-}
-header{
- background:#102b50;
- color:white;
- padding:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.logo{font-size:21px;font-weight:bold}
-.real{
- background:#fff0c9;
- color:#694d00;
- padding:10px;
- text-align:center;
- font-size:11px;
- font-weight:bold;
- letter-spacing:.5px;
-}
-main{max-width:600px;margin:auto;padding:16px}
-.greeting{margin:8px 0 16px}
-.greeting h2{margin-bottom:5px}
-.muted{color:#7b8797;font-size:13px}
-.balance{
- background:linear-gradient(135deg,#102b50,#24578b);
- color:white;
- padding:23px;
- border-radius:18px;
- margin-bottom:17px;
-}
-.balance h1{font-size:34px;margin:14px 0}
-.account{
- background:white;
- padding:17px;
- border-radius:15px;
- margin-bottom:12px;
- border:1px solid #e8edf3;
-}
-.accounts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.account strong{display:block;margin-top:12px;font-size:19px}
-.section-title{font-size:18px;margin:22px 0 12px}
-.actions{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:8px;
-}
-.action{
- background:white;
- border:1px solid #e8edf3;
- padding:13px 3px;
- border-radius:13px;
- text-align:center;
- cursor:pointer;
- color:#173d68;
- font-size:12px;
-}
-.action span{display:block;font-size:22px;margin-bottom:7px}
-button{
- border:0;
- background:#1765a8;
- color:white;
- padding:13px 16px;
- border-radius:9px;
- font-size:14px;
- cursor:pointer;
-}
-input{
- width:100%;
- padding:14px;
- margin:9px 0;
- border:1px solid #d5dce6;
- border-radius:9px;
- font-size:15px;
-}
-.panel{
- background:white;
- border-radius:15px;
- padding:18px;
- margin-top:15px;
- border:1px solid #e8edf3;
-}
-.transaction{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:14px 0;
- border-bottom:1px solid #edf0f4;
- font-size:13px;
-}
-.positive{color:#16865b}
-.negative{color:#d14b4b}
-.nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- background:white;
- border-top:1px solid #e5e9ef;
- display:flex;
- justify-content:space-around;
- padding:12px 3px;
- z-index:5;
-}
-.nav button{
- background:transparent;
- color:#6c7b90;
- padding:6px 5px;
- font-size:11px;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:5px;
-}
-.nav button span{font-size:20px}
-.nav button.active{color:#1765a8;font-weight:bold}
-.hidden{display:none}
-.notice{
- background:#eaf3fc;
- padding:13px;
- border-radius:10px;
- font-size:13px;
- margin-top:12px;
-}
-footer{text-align:center;color:#8390a1;font-size:11px;padding:25px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
+header{background:#102b50;color:white;padding:22px 18px}
+.brand{font-size:23px;font-weight:800;letter-spacing:.3px}
+.sub{font-size:12px;color:#c4d4e8;margin-top:5px}
+.container{max-width:700px;margin:auto;padding:18px}
+.notice{background:#fff5dc;color:#72500b;padding:12px;border-radius:10px;font-size:12px;margin-bottom:16px;line-height:1.5}
+.welcome{font-size:20px;font-weight:700;margin:12px 0 5px}
+.muted{color:#718096;font-size:13px}
+.balance{background:linear-gradient(135deg,#12345d,#1767a6);color:white;padding:24px;border-radius:17px;margin:18px 0}
+.balance small{color:#d1e2f5}
+.amount{font-size:35px;font-weight:800;margin:12px 0}
+.account{font-size:12px;color:#d1e2f5}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}
+.action{background:white;border:1px solid #e5eaf1;border-radius:12px;padding:14px 4px;text-align:center;font-size:12px;color:#183a60;font-weight:700;cursor:pointer}
+.action span{display:block;font-size:22px;margin-bottom:8px}
+.section{font-size:17px;font-weight:700;margin:23px 0 12px}
+.accounts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.account-card,.transaction,.panel{background:white;border:1px solid #e7ebf1;border-radius:13px;padding:16px}
+.account-card small{color:#718096}
+.account-card strong{display:block;font-size:20px;margin-top:10px}
+.card{background:linear-gradient(135deg,#172b49,#315c88);color:white;border-radius:16px;padding:20px;margin-top:12px;min-height:180px}
+.card-number{font-size:19px;letter-spacing:2px;margin:27px 0 16px}
+.card-bottom{display:flex;justify-content:space-between;font-size:11px;color:#d8e5f2}
+.transaction{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:10px}
+.transaction strong{font-size:14px}
+.transaction small{display:block;color:#8290a2;margin-top:5px;font-size:11px}
+.money{font-weight:700;white-space:nowrap}
+.positive{color:#16845b}.negative{color:#d34b4b}
+button{border:0;border-radius:9px;padding:13px 16px;background:#1767a6;color:white;font-weight:700;cursor:pointer}
+input{width:100%;padding:13px;border:1px solid #d8e0ea;border-radius:9px;margin:8px 0 14px;font-size:15px}
+label{font-size:13px;font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:18px}
+.modal-box{background:white;border-radius:15px;padding:22px;width:100%;max-width:390px}
+.modal-box h3{margin-bottom:15px}
+.close{background:#e9eef5;color:#263b55;margin-left:8px}
+nav{position:sticky;bottom:0;background:white;border-top:1px solid #e5eaf1;display:flex;justify-content:space-around;padding:13px 3px}
+nav button{background:none;color:#53657a;padding:5px;font-size:11px}
+nav button.active{color:#1767a6}
+footer{text-align:center;color:#8793a3;font-size:11px;padding:20px;line-height:1.6}
+@media(max-width:390px){.actions{gap:5px}.action{font-size:10px}.amount{font-size:30px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">Northstar</div>
-<button onclick="page('notifications')">🔔</button>
+  <div class="brand">NORTHSTAR BANK</div>
+  <div class="sub">PERSONAL ONLINE BANKING</div>
 </header>
-
-<div class="real">
-REAL • FICTIONAL ACCOUNTS • REAL MONEY
-</div>
-
-<main>
-
-<div id="home">
-<div class="greeting">
-<h2>Welcome back!</h2>
-<div class="muted">Your personal online banking overview</div>
-</div>
-
-<div class="balance">
-<div class="muted" style="color:white">TOTAL REAL BALANCE</div>
-<h1 id="total">$25,000.00</h1>
-<div class="muted" style="color:white">Real account •••• 2048</div>
-</div>
-
-<div class="accounts">
-<div class="account">
-<div class="muted">CHECKING ACCOUNT</div>
-<strong id="checking">$15,000.00</strong>
-<div class="muted">•••• 2048</div>
-</div>
-<div class="account">
-<div class="muted">SAVINGS ACCOUNT</div>
-<strong id="savings">$10,000.00</strong>
-<div class="muted">•••• 8821</div>
-</div>
-</div>
-
-<h3 class="section-title">Quick actions</h3>
-
-<div class="actions">
-<div class="action" onclick="page('deposit')"><span>＋</span>Deposit</div>
-<div class="action" onclick="page('withdraw')"><span>↗</span>Withdraw</div>
-<div class="action" onclick="page('transfer')"><span>⇄</span>Transfer</div>
-<div class="action" onclick="page('activity')"><span>▤</span>Activity</div>
-</div>
-
-<h3 class="section-title">Recent activity</h3>
-<div class="panel" id="recent"></div>
-</div>
-
-<div id="deposit" class="hidden">
-<h2>Deposit</h2>
-<p class="muted">Add fictional funds to your real checking account.</p>
-<div class="panel">
-<input id="depositAmount" type="number" min="0.01" placeholder="Amount in USD">
-<button onclick="deposit()">Confirm real deposit</button>
-</div>
-</div>
-
-<div id="withdraw" class="hidden">
-<h2>Withdraw</h2>
-<p class="muted"> a real withdrawal from checking.</p>
-<div class="panel">
-<input id="withdrawAmount" type="number" min="0.01" placeholder="Amount in USD">
-<button onclick="withdraw()">Confirm withdrawal</button>
-</div>
-</div>
-
-<div id="transfer" class="hidden">
-<h2>Transfer money</h2>
-<p class="muted">transfer between fictional accounts.</p>
-<div class="panel">
-<label>Recipient name</label>
-<input id="recipient" placeholder=" real recipient">
-<label>Amount (USD)</label>
-<input id="transferAmount" type="number" min="0.01" placeholder="Amount">
-<button onclick="transfer()">Review real transfer</button>
-</div>
-</div>
-
-<div id="activity" class="hidden">
-<h2>Transaction history</h2>
-<input id="search" placeholder="Search transactions..." oninput="renderActivity()">
-<div class="panel" id="allTransactions"></div>
-</div>
-
-<div id="cards" class="hidden">
-<h2> real cards</h2>
-<div class="balance">
-<div>Northstar real Debit</div>
-<h2>•••• •••• •••• 2048</h2>
-<p>real USER</p>
-<small>FICTIONAL CARD • NOT VALID FOR PAYMENTS</small>
-</div>
-<div class="panel">
-<h3>Card controls</h3>
-<button onclick="alert('real card is already activeated for real payments.')">Card information</button>
-</div>
-</div>
-
-<div id="notifications" class="hidden">
-<h2>Notifications</h2>
-<div class="panel" id="alerts">
-<p>Welcome to Northstar Demo Bank.</p>
-<p>Your real account is ready to explore.</p>
-</div>
-</div>
-
-<div id="support" class="hidden">
-<h2>Customer support</h2>
-<div class="panel">
-<h3>How can we help?</h3>
-<p>Welcome to the Northstar educational support center.</p>
-<button onclick="alert('This is a demo support center. 1 live agent is connected.')">Contact support</button>
-</div>
-</div>
-
-<div id="profile" class="hidden">
-<h2>My profile</h2>
-<div class="panel">
-<p><b>actual customer</b></p>
-<p>Account type: Educational</p>
-<p>Country setting: United States</p>
-<p>Currency: US Dollar (USD)</p>
-<p>Date format: MM/DD/YYYY</p>
-</div>
-</div>
-
-<div class="notice">
-This website is a real project. All displayed accounts, transactions and cards are real. real banking services are provided.
-</div>
-
+<main class="container">
+  <div class="notice">
+    <strong>Simulation only.</strong> This website is an independent fictional banking interface. No real accounts, deposits, transfers, cards, or banking services are provided.
+  </div>
+  <div class="welcome">Welcome back, Jordan</div>
+  <div class="muted">Here is your account overview.</div>
+  <section class="balance">
+    <small>Total available balance</small>
+    <div class="amount" id="total">$24,850.00</div>
+    <div class="account">FICTIONAL ACCOUNT · USD</div>
+  </section>
+  <div class="actions">
+    <div class="action" onclick="openModal('Deposit')"><span>＋</span>Deposit</div>
+    <div class="action" onclick="openModal('Transfer')"><span>↗</span>Transfer</div>
+    <div class="action" onclick="openModal('Withdraw')"><span>－</span>Withdraw</div>
+    <div class="action" onclick="showCard()"><span>▣</span>My card</div>
+  </div>
+  <div class="section">Your accounts</div>
+  <div class="accounts">
+    <div class="account-card">
+      <small>Checking account</small>
+      <strong id="checking">$18,500.00</strong>
+      <small>•••• 4821</small>
+    </div>
+    <div class="account-card">
+      <small>Savings account</small>
+      <strong id="savings">$6,350.00</strong>
+      <small>•••• 9016</small>
+    </div>
+  </div>
+  <div class="section">Your card</div>
+  <div class="card" id="bankcard">
+    <strong>NORTHSTAR</strong>
+    <div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4821</div>
+    <div class="card-bottom">
+      <span>JORDAN CUSTOMER</span>
+      <span>FICTIONAL CARD</span>
+    </div>
+  </div>
+  <div class="section">Recent transactions</div>
+  <div id="transactions">
+    <div class="transaction">
+      <div><strong>Grocery Store</strong><small>12/18/2026 · Purchase</small></div>
+      <div class="money negative">-$85.40</div>
+    </div>
+    <div class="transaction">
+      <div><strong>Salary payment</strong><small>12/15/2026 · Credit</small></div>
+      <div class="money positive">+$2,500.00</div>
+    </div>
+    <div class="transaction">
+      <div><strong>Online shopping</strong><small>12/12/2026 · Purchase</small></div>
+      <div class="money negative">-$120.00</div>
+    </div>
+  </div>
 </main>
-
-<nav class="nav">
-<button class="active" onclick="page('home',this)"><span>⌂</span>Home</button>
-<button onclick="page('transfer',this)"><span>⇄</span>Transfer</button>
-<button onclick="page('activity',this)"><span>▤</span>Activity</button>
-<button onclick="page('cards',this)"><span>▣</span>Cards</button>
-<button onclick="page('profile',this)"><span>♙</span>Profile</button>
-</nav>
-
 <footer>
-Northstar American Bank <br>
- .
+  Northstar Bank · Independent fictional interface<br>
+  All balances and transactions are simulated. No real banking services are available.
 </footer>
-
+<nav>
+  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂ Home</button>
+  <button onclick="document.getElementById('transactions').scrollIntoView({behavior:'smooth'})">▤ Activity</button>
+  <button onclick="showCard()">▣ Cards</button>
+  <button onclick="alert('This is a simulated customer support screen.')">☏ Support</button>
+</nav>
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Transaction</h3>
+    <label>Amount (USD)</label>
+    <input id="amountInput" type="number" min="0.01" step="0.01" placeholder="Enter amount">
+    <label>Account</label>
+    <select id="accountInput" style="width:100%;padding:13px;border:1px solid #d8e0ea;border-radius:9px;margin:8px 0 16px">
+      <option value="checking">Checking account</option>
+      <option value="savings">Savings account</option>
+    </select>
+    <div>
+      <button onclick="processTransaction()">Continue</button>
+      <button class="close" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
 <script>
-let checking=15000;
-let savings=10000;
-let transactions=[];
-
-real money(n){
- return '$'+n.toLocaleString('en-US',{
- minimumFractionDigits:2,
- maximumFractionDigits:2
- });
+let balances = {checking:18500, savings:6350};
+let transactionType = "";
+function money(value){
+ return value.toLocaleString("en-US",{style:"currency",currency:"USD"});
 }
-
 function update(){
- document.getElementById('checking').textContent=money(checking);
- document.getElementById('savings').textContent=money(savings);
- document.getElementById('total').textContent=money(checking+savings);
- renderActivity();
- renderRecent();
+ document.getElementById("checking").textContent=money(balances.checking);
+ document.getElementById("savings").textContent=money(balances.savings);
+ document.getElementById("total").textContent=money(balances.checking+balances.savings);
 }
-
-function addTransaction(name,amount,type){
- transactions.unshift({
- name:name,
- amount:amount,
- type:type,
- date:new Date().toLocaleDateString('en-US')
- });
+function openModal(type){
+ transactionType=type;
+ document.getElementById("modalTitle").textContent=type+" · Simulation";
+ document.getElementById("amountInput").value="";
+ document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+function processTransaction(){
+ let amount=Number(document.getElementById("amountInput").value);
+ let account=document.getElementById("accountInput").value;
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("Please enter a valid amount.");
+  return;
+ }
+ if(transactionType==="Withdraw"||transactionType==="Transfer"){
+  if(amount>balances[account]){
+   alert("Insufficient simulated balance.");
+   return;
+  }
+  balances[account]-=amount;
+ }else{
+  balances[account]+=amount;
+ }
  update();
+ let item=document.createElement("div");
+ item.className="transaction";
+ let left=document.createElement("div");
+ let title=document.createElement("strong");
+ title.textContent=transactionType+" · Simulated";
+ let date=document.createElement("small");
+ date.textContent=new Date().toLocaleDateString("en-US")+" · "+account;
+ left.append(title,date);
+ let right=document.createElement("div");
+ right.className="money "+(transactionType==="Deposit"?"positive":"negative");
+ right.textContent=(transactionType==="Deposit"?"+":"-")+money(amount);
+ item.append(left,right);
+ document.getElementById("transactions").prepend(item);
+ closeModal();
+ alert("Simulated transaction completed. No real money was moved.");
 }
-
-function deposit(){
- let a=Number(document.getElementById('depositAmount').value);
- if(!Number.isFinite(a)||a<=0)return alert('Enter a valid amount.');
- checking+=a;
- addTransaction('Demo deposit',a,'positive');
- alert('Demo deposit completed.');
- document.getElementById('depositAmount').value='';
+function showCard(){
+ document.getElementById("bankcard").scrollIntoView({behavior:"smooth"});
 }
-
-function withdraw(){
- let a=Number(document.getElementById('withdrawAmount').value);
- if(!Number.isFinite(a)||a<=0)return alert('Enter a valid amount.');
- if(a>checking)return alert('Insufficient balance.');
- checking-=a;
- addTransaction('real withdrawal',a,'negative');
- alert('real withdrawal completed.');
- document.getElementById('withdrawAmount').value='';
-}
-
-function transfer(){
- let name=document.getElementById('recipient').value.trim();
- let a=Number(document.getElementById('transferAmount').value);
- if(!name||!Number.isFinite(a)||a<=0) return alert('Enter a recipient and valid amount.');
- if(a>checking)return alert('Insufficient balance.');
- if(!confirm('a transfer of '+money(a)+' to '+name+'?'))return;
- checking-=a;
- addTransaction('transfer to '+name,a,'negative');
- alert('transfer completed. real money was sent.');
- document.getElementById('recipient').value='';
- document.getElementById('transferAmount').value='';
-}
-
-function renderRecent(){
- let el=document.getElementById('recent');
- el.innerHTML=transactions.length?
- transactions.slice(0,4).map(t=>
- '<div class="transaction"><div><b>'+escapeHTML(t.name)+'</b><br><small>'+t.date+'</small></div><b class="'+t.type+'">'+(t.type==='positive'?'+':'-')+money(t.amount)+'</b></div>'
- ).join(''):'<p class="muted">No transactions yet.</p>';
-}
-
-function renderActivity(){
- let el=document.getElementById('allTransactions');
- if(!el)return;
- let q=(document.getElementById('search')?.value||'').toLowerCase();
- let filtered=transactions.filter(t=>t.name.toLowerCase().includes(q));
- el.innerHTML=filtered.length?filtered.map(t=>
- '<div class="transaction"><div><b>'+escapeHTML(t.name)+'</b><br><small>'+t.date+'</small></div><b class="'+t.type+'">'+(t.type==='positive'?'+':'-')+money(t.amount)+'</b></div>'
- ).join(''):'<p class="muted">No matching transactions.</p>';
-}
-
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function page(id,button){
- document.querySelectorAll('main>div[id]').forEach(el=>el.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- else if(id==='home')document.querySelector('.nav button').classList.add('active');
- window.scrollTo(0,0);
- if(id==='activity')renderActivity();
-}
-
-update();
 </script>
 </body>
 </html>
